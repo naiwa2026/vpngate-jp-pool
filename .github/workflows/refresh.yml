@@ -33,10 +33,41 @@ jobs:
             --country JP --tcp-only --top-n 16 --min-main 3 --no-ur \
             --out /tmp/raw-jp.yaml
 
-      - name: Filter to clean residential TCP nodes
+      - name: Filter to clean residential TCP nodes (fraud score <= 10)
+        env:
+          SCAMALYTICS_USERNAME: ${{ secrets.SCAMALYTICS_USERNAME }}
+          SCAMALYTICS_KEY: ${{ secrets.SCAMALYTICS_KEY }}
+          SCAMALYTICS_HOST: ${{ secrets.SCAMALYTICS_HOST }}
         run: |
           python3 - <<'PY'
-          import re, sys
+          import json, os, re, sys, time, urllib.parse, urllib.request
+          username = os.environ.get('SCAMALYTICS_USERNAME', '').strip()
+          key = os.environ.get('SCAMALYTICS_KEY', '').strip()
+          host = (os.environ.get('SCAMALYTICS_HOST', '').strip()
+                  or 'https://api11.scamalytics.com').rstrip('/')
+          if not username or not key:
+              sys.exit('ERROR: Scamalytics secrets missing; keeping previous pool')
+
+          def fraud_score(ip):
+              url = '%s/v3/%s?%s' % (
+                  host, urllib.parse.quote(username),
+                  urllib.parse.urlencode({'key': key, 'ip': ip}))
+              last = None
+              for attempt in range(2):
+                  try:
+                      req = urllib.request.Request(
+                          url, headers={'User-Agent': 'vpngate-jp-pool'})
+                      with urllib.request.urlopen(req, timeout=20) as resp:
+                          data = json.load(resp)
+                      s = data['scamalytics']
+                      if s.get('status') != 'ok':
+                          raise ValueError('status=%r' % s.get('status'))
+                      return int(s['scamalytics_score']), s.get('credits', {})
+                  except Exception as e:
+                      last = e
+                      time.sleep(2)
+              raise last
+
           text = open('/tmp/raw-jp.yaml', encoding='utf-8').read()
           m = re.search(r'^proxies:\n(.*?)^proxy-groups:', text, re.S | re.M)
           if not m:
@@ -52,12 +83,31 @@ jobs:
                       or 'type: openvpn' not in block):
                   dropped.append(name)
                   continue
+              sm = re.search(r'(?m)^    server:\s*(\S+)\s*$', block)
+              if not sm:
+                  dropped.append(name + ' (no server)')
+                  continue
+              ip = sm.group(1)
+              try:
+                  score, credits = fraud_score(ip)
+              except Exception as e:
+                  dropped.append('%s (score check failed: %s)' % (name, e))
+                  continue
+              print('%s %s fraud_score=%d' % (name, ip, score))
+              if credits:
+                  print('  credits used=%s remaining=%s'
+                        % (credits.get('used'), credits.get('remaining')))
+              if score > 10:
+                  dropped.append('%s (fraud_score=%d)' % (name, score))
+                  continue
               kept.append(block.rstrip() + '\n')
           print(f'kept {len(kept)}, dropped {len(dropped)}: {dropped}')
           if len(kept) < 3:
               sys.exit(f'ERROR: only {len(kept)} clean JP nodes; keeping previous pool')
           header = ('# Japan residential pool from VPN Gate public volunteers.\n'
                     '# Auto-refreshed every 3 hours; do not edit by hand.\n'
+                    '# Filtered: TCP only, no public-vpn/hosting spares,\n'
+                    '# Scamalytics fraud score <= 10 at generation time.\n'
                     '# Use behind a front proxy (dialer-proxy).\n'
                     'proxies:\n')
           open('jp.yaml', 'w', encoding='utf-8').write(header + ''.join(kept))
