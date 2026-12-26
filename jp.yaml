@@ -4,10 +4,10 @@
 # Scamalytics fraud score <= 10 at generation time.
 # Use behind a front proxy (dialer-proxy).
 proxies:
-  - name: "JP-02-vpn761093832-e315"
+  - name: "JP-02-vpn308777803-5dc5"
     type: openvpn
-    server: 121.102.145.28
-    port: 1958
+    server: 210.147.155.135
+    port: 1247
     proto: tcp
     udp: false
     username: "vpn"
@@ -95,10 +95,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-04-vpn538168028-8ebd"
+  - name: "JP-03-vpn417812100-22e6"
     type: openvpn
-    server: 58.188.113.188
-    port: 443
+    server: 60.61.234.94
+    port: 1862
     proto: tcp
     udp: false
     username: "vpn"
@@ -186,10 +186,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-05-vpn775308708-86da"
+  - name: "JP-04-vpn261664352-50d5"
     type: openvpn
-    server: 219.115.196.4
-    port: 1479
+    server: 111.100.235.211
+    port: 1223
     proto: tcp
     udp: false
     username: "vpn"
@@ -277,10 +277,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-07-vpn217455709-5e21"
+  - name: "JP-11-vpn528768743-3365"
     type: openvpn
-    server: 133.32.73.215
-    port: 1428
+    server: 112.68.252.129
+    port: 1205
     proto: tcp
     udp: false
     username: "vpn"
@@ -368,10 +368,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-14-kanratown-47e5"
+  - name: "JP-12-vpn313136357-cbce"
     type: openvpn
-    server: 59.133.158.94
-    port: 992
+    server: 118.156.137.250
+    port: 1253
     proto: tcp
     udp: false
     username: "vpn"
@@ -459,10 +459,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-15-vpn413896691-af71"
+  - name: "JP-13-vpn400336698-9b9f"
     type: openvpn
-    server: 59.129.41.98
-    port: 1472
+    server: 153.211.4.150
+    port: 1524
     proto: tcp
     udp: false
     username: "vpn"
